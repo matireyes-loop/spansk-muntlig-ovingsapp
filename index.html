@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spansk – Øvingsmappe</title>
+<style>
+:root{--navy:#19385f;--navy2:#234b78;--bg:#f3f5f9;--ink:#1f2937;--muted:#6b7280;--line:#e4e8ef;--gold:#e3a72f}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:22px 30px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.subtitle{font-size:13px;color:#d7e2f0;margin-top:6px}
+.header-tag{background:#ffffff18;border:1px solid #ffffff30;border-radius:10px;padding:10px 14px;font-size:13px}
+.shell{max-width:1320px;margin:26px auto;padding:0 22px;display:grid;grid-template-columns:290px 1fr;gap:18px}
+.sidebar,.main{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 8px #172b4d08}
+.sidebar{padding:20px 14px;align-self:start}.side-label{font-size:11px;font-weight:800;color:#7b8492;letter-spacing:1.2px;padding:0 12px 12px}
+.folder{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:13px 12px;border-radius:10px;text-align:left;cursor:pointer;color:var(--ink);font-size:14px;font-weight:700;margin:3px 0}
+.folder:hover{background:#f3f6fa}.folder.active{background:#eaf0f8;color:var(--navy);box-shadow:inset 3px 0 var(--navy)}
+.folder .emoji{font-size:20px;width:26px;text-align:center}.folder small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:4px}
+.main{padding:24px;min-height:650px}.crumb{font-size:12px;color:#8a93a1;margin-bottom:16px}.main h1{font-size:25px;margin:0 0 7px}.intro{color:var(--muted);margin:0 0 22px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 25px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:15px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:8px}
+.section-title{font-size:15px;margin:20px 0 12px}
+.question-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.question{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;cursor:pointer;min-height:105px;transition:.15s}
+.question:hover{border-color:#9bb1cc;box-shadow:0 4px 14px #19385f12;transform:translateY(-1px)}
+.qnum{font-size:11px;color:#8a93a1;font-weight:700;margin-bottom:9px}.qtext{font-weight:700;font-size:14px;line-height:1.45}.qsub{color:var(--muted);font-size:12px;margin-top:8px}
+.note{background:#fff8e6;border:1px solid #f2e4b6;color:#725b20;border-radius:10px;padding:13px 15px;font-size:12px;line-height:1.5;margin-top:20px}
+.overlay{display:none;position:fixed;inset:0;background:#101827a8;z-index:10;padding:24px;align-items:center;justify-content:center}
+.overlay.show{display:flex}.modal{background:#fff;border-radius:18px;width:min(760px,100%);max-height:90vh;overflow:auto;box-shadow:0 25px 80px #0004;position:relative;padding:30px}
+.close{position:absolute;right:18px;top:16px;border:0;background:#eef1f5;border-radius:50%;width:38px;height:38px;font-size:24px;line-height:1;cursor:pointer;color:#344054}
+.close:hover{background:#dfe5ed}.modal-kicker{font-size:11px;font-weight:800;color:#748094;letter-spacing:1px;text-transform:uppercase;margin:4px 48px 12px 0}
+.modal h2{font-size:22px;line-height:1.4;margin:0 45px 8px 0;color:var(--navy)}
+.translation{font-size:14px;color:var(--muted);margin:0 0 22px}
+.answer-label{font-size:12px;text-transform:uppercase;letter-spacing:.8px;font-weight:800;color:#39724e;margin:18px 0 8px}
+.answer{font-size:16px;line-height:1.75;background:#f1f7f3;border:1px solid #dcece1;border-radius:12px;padding:17px}
+.answer.no{background:#f5f7fa;border-color:#e5e9ef}
+.modal-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.navbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--navy)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.empty{color:var(--muted);font-size:14px}
+@media(max-width:800px){.shell{grid-template-columns:1fr}.sidebar{padding:12px}.folder{display:inline-flex;width:calc(50% - 5px);vertical-align:top}.main{padding:18px}.question-list{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.header-tag{display:none}}
+@media(max-width:460px){header{padding:18px}.shell{padding:0 12px;margin:14px auto}.folder{width:100%}.modal{padding:24px 18px}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">🇪🇸 SPANSK ØVINGSMAPPE</div><div class="subtitle">Muntlig vurdering · Forberedelse og øving</div></div>
+ <div class="header-tag">5 temaer · 35 spørsmål og svar<br><small id="saveStatus">Endringer lagres automatisk</small><br><button id="backupBtn" type="button" style="margin-top:7px;border:1px solid #ffffff66;background:#ffffff18;color:white;border-radius:7px;padding:5px 8px;cursor:pointer">Last ned sikkerhetskopi</button></div>
+</header>
+<div class="shell">
+ <aside class="sidebar">
+  <div class="side-label">TEMAMAPPER</div>
+  <nav id="folders"></nav>
+ </aside>
+ <main class="main">
+  <div class="crumb">Hjem / <span id="crumb">Oversikt</span></div>
+  <h1 id="title">Spansk muntlig – øvingsmappe</h1>
+  <p class="intro" id="intro">Velg et tema i menyen til venstre. Trykk på et spørsmål for å åpne svaret. Dobbeltklikk på tekst for å redigere.</p>
+  <div class="stats">
+   <div class="stat"><span>Antall temaer</span><strong>5</strong></div>
+   <div class="stat"><span>Spørsmål totalt</span><strong id="total">35</strong></div>
+   <div class="stat"><span>Visning</span><strong>Spansk</strong></div>
+  </div>
+  <h3 class="section-title" id="sectionTitle">Velg en temamappe</h3>
+  <div class="question-list" id="questions"></div>
+  <div class="note" id="note">Tips: Les spørsmålet, prøv å svare selv, og trykk deretter på spørsmålet for å se et forslag til svar på spansk og norsk. Tilpass personlige detaljer til ditt eget liv.</div>
+ </main>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalQuestion">
+ <section class="modal">
+  <button class="close" id="close" aria-label="Lukk">×</button>
+  <div class="modal-kicker" id="modalTheme">Tema</div>
+  <h2 id="modalQuestion"></h2>
+  <p class="translation" id="modalTranslation"></p>
+  <div class="answer-label">Eksempelsvar på spansk</div>
+  <div class="answer" id="modalAnswer"></div>
+  <div class="answer-label" style="color:#65738a">Norsk oversettelse</div>
+  <div class="answer no" id="modalAnswerNo"></div>
+  <div class="modal-actions">
+   <button class="navbtn" id="prev">← Forrige spørsmål</button>
+   <button class="navbtn" id="next">Neste spørsmål →</button>
+  </div>
+ </section>
+</div>
+<script>
+const themes = [{"title":"El medio ambiente","norwegian":"Miljøet","icon":"🌱","questions":[["¿Qué podemos/puedes hacer para cuidar el medio ambiente?","Hva kan vi/du gjøre for å ta vare på miljøet?","Cosas que podríamos hacer por ejemplo son reciclar, usar menos plástico, ahorrar energía, tomar el transporte público.","Vi kan gjøre mange ting for å ta vare på miljøet. For eksempel kan vi resirkulere, bruke mindre plast og reise med buss. Vi kan også spare vann og strøm. Etter min mening er det viktig å ta vare på naturen fordi vi ønsker en ren planet i fremtiden."],["¿Qué nuestra escuela puede hacer para cuidar el medio ambiente?","Hva kan skolen vår gjøre for å ta vare på miljøet?","La escuela podria montar páneles solares,podrian poner por toda la escuela botes para reciclar.","Skolen vår kan gjøre mange ting. For eksempel kan den resirkulere papir og plast. Den kan også slå av lysene når det ikke er noen i klasserommene. I tillegg kan elevene bruke mindre papir. Jeg synes alle må hjelpe til."],["¿Qué los políticos pueden hacer para cuidar el medio ambiente?","Hva kan politikerne gjøre for å ta vare på miljøet?","Los políticos podrían hacer mejores leyes  como por ejemplo el \"NO CIRCULA POR UN DIA\" como lo hicieron en México. Eso quiere decir que un dia a la semana no puedes usar tu coche.","Politikerne kan lage lover for å beskytte miljøet. De kan også investere i ren energi og kollektivtransport. Det er viktig å redusere forurensningen. Etter min mening har politikerne mye ansvar fordi de kan forandre samfunnet."],["¿De qué trata el video “Man” que hemos visto en la clase de español?","Hva handler videoen «Man» som vi har sett i spansktimen om?","El video MAN se trata de como las acciones de las personas afectan al planeta.","Videoen handler om forholdet mellom mennesket og naturen. Den viser hvordan mennesker bruker naturressursene og hvordan handlingene våre påvirker planeten. Jeg synes videoen har et viktig budskap om miljøet."],["¿Cómo es el video?","Hvordan er videoen?","El video es intenso, y muestro que es importante tratar al planeta con respeto y responsabilidad.","Videoen er interessant, men også litt trist. Den har sterke bilder og viser miljøproblemer. Den er lett å forstå og har et viktig budskap. Jeg synes den får mennesker til å tenke."],["¿Te gusta el video? ¿Por qué?","Liker du videoen? Hvorfor?","Me gustó el video MAN porque muestra como nuestras acciones afectan al planeta.","Ja, jeg liker videoen fordi den har et viktig budskap. Den lærer oss at vi må ta vare på planeten. I tillegg liker jeg at videoen får oss til å tenke. Jeg synes alle kan gjøre noe for å hjelpe miljøet."]]},{"title":"La vida digital","norwegian":"Det digitale livet","icon":"📱","questions":[["¿Qué aplicaciones usas normalmente?","Hvilke apper bruker du vanligvis?","Las aplicaciones que uso son TIkTok, Snap Chatt y Gmail porque puedo comunicarme con mi familia y amigos. También puedo tomar fotos y ver videos.","Jeg bruker vanligvis Instagram, TikTok og Snapchat. Jeg bruker disse appene for å kommunisere med vennene mine. Jeg ser også videoer og bilder på fritiden. Jeg liker sosiale medier fordi de er morsomme, men noen ganger bruker jeg for mye tid på mobilen."],["¿Qué es tu aplicación favorita? ¿Por qué?","Hva er favorittappen din? Hvorfor?","Mi aplicación favorita es Tik Tok porque puedo ver videos de mis amigos y puedo hacer videos, también es una plataforma en la que puedes aprender mucho.","Favorittappen min er Instagram. Jeg liker den fordi jeg kan se bilder og videoer av vennene mine. Jeg kan også dele øyeblikk fra livet mitt. Etter min mening er det en veldig nyttig og morsom app."],["¿Qué haces normalmente en tu móvil?","Hva gjør du vanligvis på mobilen?","Normalmente uso mi teléfpono para comunicarme también para aprender diferentes cosas y escuchar musica.","Jeg bruker vanligvis mobilen til å snakke med vennene mine og høre på musikk. Jeg ser også videoer på TikTok og sjekker sosiale medier. Noen ganger bruker jeg mobilen til å studere. Likevel prøver jeg å ikke bruke den for mye fordi det er viktig å tilbringe tid uten skjermer."]]},{"title":"Mis experiencias","norwegian":"Mine erfaringer","icon":"✈️","questions":[["¿Has visitado un país hispanohablante?","Har du besøkt et spansktalende land?","No, todavía no he visitado un país hispanohablante. Sin embargo, me gustaría visitar España. Quiero ir a Barcelona porque es una ciudad muy bonita. También quiero probar la comida española y conocer la cultura.","Nei, jeg har ikke besøkt et spansktalende land ennå. Likevel har jeg lyst til å besøke Spania. Jeg vil dra til Barcelona fordi det er en veldig fin by. Jeg vil også prøve spansk mat og bli kjent med kulturen."],["¿Qué has hecho esta semana?","Hva har du gjort denne uken?","Esta semana he ido a la escuela y he estudiado mucho. También he pasado tiempo con mis amigos. He escuchado música y he visto vídeos en mi móvil. Ha sido una semana bastante ocupada, pero buena.","Denne uken har jeg gått på skolen og studert mye. Jeg har også tilbrakt tid med vennene mine. Jeg har hørt på musikk og sett videoer på mobilen. Det har vært en ganske travel, men fin uke."],["¿Qué has hecho este fin de semana?","Hva har du gjort denne helgen?","Este fin de semana he descansado y he pasado tiempo con mis amigos. También he visto una película y he escuchado música. El domingo he preparado algunas cosas para la escuela. En general, ha sido un buen fin de semana.","Denne helgen har jeg slappet av og tilbrakt tid med vennene mine. Jeg har også sett en film og hørt på musikk. På søndag har jeg forberedt noen ting til skolen. Generelt har det vært en fin helg."],["¿Qué hiciste el fin de semana pasado?","Hva gjorde du forrige helg?","El fin de semana pasado estuve con mis amigos. El sábado fuimos al centro y comimos juntos. Después, hablamos y escuchamos música. El domingo descansé en casa porque estaba un poco cansado. ¡Lo pasé muy bien!","Forrige helg var jeg sammen med vennene mine. På lørdag dro vi til sentrum og spiste sammen. Etterpå snakket vi og hørte på musikk. På søndag slappet jeg av hjemme fordi jeg var litt sliten. Jeg hadde det veldig fint!"],["¿Qué hiciste en las vacaciones de otoño?","Hva gjorde du i høstferien?","Durante las vacaciones de otoño descansé mucho. También pasé tiempo con mis amigos y mi familia. Un día fui al centro y comí en un restaurante. Me gustaron las vacaciones porque pude relajarme y hacer cosas que me gustan.","I høstferien slappet jeg mye av. Jeg tilbrakte også tid med vennene mine og familien min. En dag dro jeg til sentrum og spiste på en restaurant. Jeg likte ferien fordi jeg kunne slappe av og gjøre ting jeg liker."],["Habla de los años importantes de tu vida.","Fortell om viktige år i livet ditt.","Un año importante para mí fue cuando empecé la escuela secundaria. Conocí a nuevas personas y tuve nuevas experiencias. También aprendí muchas cosas y conocí nuevos amigos. En el futuro quiero terminar mis estudios y viajar más. Creo que cada año es una oportunidad para aprender algo nuevo.","Et viktig år for meg var da jeg begynte på videregående. Jeg ble kjent med nye mennesker og fikk nye erfaringer. Jeg lærte også mange ting og ble kjent med nye venner. I fremtiden vil jeg fullføre studiene mine og reise mer. Jeg synes hvert år er en mulighet til å lære noe nytt."],["¿Qué serie has visto esta semana? ¿De qué trata?","Hvilken serie har du sett denne uken? Hva handler den om?","Esta semana he visto una serie en Netflix. Trata de un grupo de amigos y sus vidas. Me gusta porque es interesante y divertida. Normalmente veo series cuando tengo tiempo libre.","Denne uken har jeg sett en serie på Netflix. Den handler om en vennegjeng og livene deres. Jeg liker den fordi den er interessant og morsom. Vanligvis ser jeg serier når jeg har fritid."],["¿Qué te gusta hacer con tus amigas?","Hva liker du å gjøre med venninnene dine?","Me gusta pasar tiempo con mis amigos. Normalmente hablamos, escuchamos música o jugamos al fútbol. A veces vamos al centro o comemos juntos. Me gusta estar con ellos porque siempre nos divertimos mucho.","Jeg liker å tilbringe tid med vennene mine. Vanligvis snakker vi, hører på musikk eller spiller fotball. Noen ganger drar vi til sentrum eller spiser sammen. Jeg liker å være sammen med dem fordi vi alltid har det gøy."],["¿Qué vas a hacer la próxima semana?","Hva skal du gjøre neste uke?","La próxima semana voy a ir a la escuela y estudiar. También voy a pasar tiempo con mis amigos. El viernes quiero descansar y ver una película. Espero que sea una buena semana.","Neste uke skal jeg gå på skolen og studere. Jeg skal også tilbringe tid med vennene mine. På fredag vil jeg slappe av og se en film. Jeg håper det blir en fin uke."]]},{"title":"Mi infancia","norwegian":"Barndommen min","icon":"🧸","questions":[["¿Qué hacías normalmente cuando eras niño/niña?","Hva pleide du vanligvis å gjøre da du var barn?","Cuando era nino jugaba mucho fútbol, bailaba hip hop y hacia shows .","Da jeg var barn, lekte jeg mye med vennene mine. Jeg tilbrakte også tid med familien min. Vanligvis spilte vi fotball og syklet. Jeg likte veldig godt å være ute fordi det var morsomt."],["¿Qué te gustaba hacer cuando eras un niño?","Hva likte du å gjøre da du var barn?","Cuando era nino me gustaba bailar, jugar fútbol, acampar y brincar en el brincolin.","Da jeg var liten, likte jeg å spille fotball og sykle. Jeg likte også å leke med vennene mine i parken. Noen ganger så jeg på tegnefilmer på TV. Jeg hadde mye fritid og holdt alltid på med noe."],["¿Cómo se llamaban tus mejores amigos?","Hva het dine beste venner?","Mis mejores amigos se llamaban Lukas, Antonio Sebastian y Jonas. Los conocí en la primaria.","Mine beste venner het [navn] og [navn]. Vi lekte mye sammen. Vi dro også til parken og snakket om mange ting. De var gode venner, og vi hadde det alltid gøy."],["¿Qué era tu comida favorita?","Hva var favorittmaten din?","Mi comida favorita cuando era nino era La Milanesa de Pollo.","Favorittmaten min var pizza. Jeg likte den veldig godt fordi den var veldig god. Vanligvis spiste jeg pizza med familien min i helgene. Jeg liker fortsatt pizza veldig godt."],["¿Qué era tu programa favorito a la tele?","Hva var favorittprogrammet ditt på TV?","Mi programa favorito era [programnavn]. Lo veía después de la escuela. Me gustaba porque era divertido e interesante. A veces lo veía con mi familia.","Favorittprogrammet mitt var [programnavn]. Jeg så på det etter skolen. Jeg likte det fordi det var morsomt og interessant. Noen ganger så jeg på det sammen med familien min."],["¿Qué hacías en tu tiempo libre y los fines de semana?","Hva pleide du å gjøre på fritiden og i helgene?","En mi tiempo libre iba a la escuela local para jugar fútbol com mis mejores amigos. También escuchaba mucho música.","På fritiden spilte jeg fotball og var sammen med vennene mine. I helgene tilbrakte jeg også tid med familien min. Noen ganger så vi filmer eller dro på turer. Jeg likte det veldig godt fordi jeg hadde mer fritid enn nå."],["¿Qué diferencias hay entre tu vida cuando tenías 10 años y tu vida ahora?","Hvilke forskjeller er det mellom livet ditt da du var 10 år og livet ditt nå?","Hoy todo mi tiempo se va entre la escuela y mi trabajo. Antes usaba mi tiempo para hacer deporte.","Da jeg var 10 år, hadde jeg mye fritid og lekte hver dag. Nå har jeg flere ansvarsområder og må studere. Før brukte jeg mer tid på å leke med vennene mine. Nå jobber jeg også og tenker mer på fremtiden min. Livet mitt er ganske annerledes."],["¿Prefieres pasar tiempo con tus amigos o con tu familia? ¿Por qué?","Foretrekker du å tilbringe tid med vennene dine eller familien din? Hvorfor?","Me gusta pasar mi tiempo igual com mis amigos y con mi familia.","Jeg foretrekker å tilbringe tid med vennene mine fordi vi alltid har det veldig gøy. Vi kan snakke, spille fotball og gjøre mange ting sammen. Likevel er det også viktig å tilbringe tid med familien min. Jeg liker begge deler fordi de er viktige for meg."],["¿Crees que los niños de hoy tienen más o menos tiempo libre que antes?","Tror du barn i dag har mer eller mindre fritid enn før?","Creo que los ninos hoy  tienen mas tiempo libre porque usan AI para hacer sus tareas.","Jeg tror barn i dag har mindre fritid enn før. Mange barn har mange aktiviteter og lekser fra skolen. I tillegg bruker de mye tid på mobilene sine. Likevel kan teknologi også være morsomt og nyttig."]]},{"title":"Mis planes y mi futuro","norwegian":"Planene mine og fremtiden","icon":"🚀","questions":[["¿Qué son tus planes por el futuro?","Hva er planene dine for fremtiden?","Mis planes para mi futuro son terminal la prepa después me voy al servicio militar y luego voy a estudiar shipping.","I fremtiden vil jeg fullføre studiene mine og få en god jobb. Jeg vil også reise og bli kjent med nye land. Jeg er veldig interessert i næringslivet. Jeg drømmer om å ha min egen bedrift en dag. Jeg synes det er viktig å jobbe hardt for å nå målene sine."],["¿Qué vas a hacer después del instituto?","Hva skal du gjøre etter videregående?","Voy a entrar al servicio militar.","Etter videregående vil jeg studere eller jobbe. Jeg har ikke bestemt meg helt for hva jeg skal gjøre ennå. Jeg er veldig interessert i markedsføring og næringsliv. Jeg vil også reise og bli kjent med andre land. Jeg håper å få mange muligheter i fremtiden."],["¿Qué vas a hacer en las vacaciones de navidad/semana santa/verano?","Hva skal du gjøre i juleferien/påskeferien/sommerferien?","En las vacaciones de Navidad  voy a ir Australia a visitar a a mi familia, ahí vamos a nadar con delfines y a pasarla bien. En las vacaciones  de Semana Santa voy a visitar a mis abuelos que viven en Dinamarca, ahí vamos a pescar  y a probar vino. Y en las vacaciones de verano quiero ir a México porque quiero visitar a mi familia.","I sommerferien skal jeg slappe av og tilbringe tid med vennene mine. Jeg vil også reise til et annet land. Jeg har lyst til å dra til Spania fordi jeg liker klimaet og kulturen. I tillegg vil jeg nyte solen og stranden."],["¿Qué vas a hacer después del instituto?","Hva skal du gjøre etter videregående?","","Etter videregående vil jeg studere eller jobbe. Jeg har ikke bestemt meg helt for hva jeg skal gjøre ennå. Jeg er veldig interessert i markedsføring og næringsliv. Jeg vil også reise og bli kjent med andre land. Jeg håper å få mange muligheter i fremtiden."],["¿Qué vas a hacer el próximo fin de semana?","Hva skal du gjøre neste helg?","El próximo fin de semana voy a viajar a Australia con mis hermanos para visitar a mi papá y a mi hermana.","Neste helg skal jeg slappe av og være sammen med vennene mine. På lørdag skal vi kanskje dra til sentrum. Jeg må også studere litt. På søndag vil jeg tilbringe tid med familien min. Jeg håper det blir fint vær."],["¿Qué quieres estudiar después del instituto y por qué?","Hva vil du studere etter videregående, og hvorfor?","","Etter videregående vil jeg studere markedsføring eller økonomi. Jeg er veldig interessert i bedrifter og hvordan de fungerer. Jeg liker også å lære om salg og reklame. Jeg tror disse studiene kan gi meg gode muligheter i fremtiden."],["¿Por qué quieres viajar a Barcelona? ¿Qué tienes ganas de hacer allí?","Hvorfor vil du reise til Barcelona? Hva har du lyst til å gjøre der?","Quiero viajar a Barcelona porque es una ciudad muy grande con mucha historia.","Jeg vil reise til Barcelona fordi det er en veldig fin og interessant by. Jeg har lyst til å besøke Sagrada Familia og gå rundt i byen. Jeg vil også prøve spansk mat. I tillegg vil jeg dra på stranden og nyte det fine været. Jeg tror det blir en fantastisk opplevelse."],["¿Qué haces normalmente cuando tienes muchos exámenes?","Hva gjør du vanligvis når du har mange prøver?","Cuando tengo muchos exámenes uso mucho tiempo para estudiar y para prepararme para el examen.","Når jeg har mange prøver, prøver jeg å organisere tiden min. Vanligvis studerer jeg litt hver dag. Jeg tar også pauser for å slappe av. Noen ganger er jeg stresset, men jeg prøver å beholde roen. Etter min mening er det viktig å forberede seg godt til prøvene."]]}];
+let activeTheme = 0, activeQuestion = 0;
+const folders = document.getElementById('folders');
+const list = document.getElementById('questions');
+const overlay = document.getElementById('overlay');
+function renderFolders(){
+ folders.innerHTML='';
+ themes.forEach((t,i)=>{
+  const b=document.createElement('button'); b.className='folder'+(i===activeTheme?' active':'');
+  b.innerHTML=`<span class="emoji">${t.icon}</span><span>${t.title}<small>${t.norwegian} · ${t.questions.length} spørsmål</small></span>`;
+  b.onclick=()=>{activeTheme=i;renderFolders();renderTheme();};
+  folders.appendChild(b);
+ });
+}
+function renderTheme(){
+ const t=themes[activeTheme];
+ document.getElementById('crumb').textContent=t.title;
+ document.getElementById('title').textContent=t.icon+' '+t.title;
+ document.getElementById('intro').textContent=t.norwegian+' · Trykk på et spørsmål for å åpne eksempelsvaret.';
+ document.getElementById('sectionTitle').textContent='Spørsmål i '+t.title;
+ document.getElementById('total').textContent=themes.reduce((n,x)=>n+x.questions.length,0);
+ list.innerHTML='';
+ t.questions.forEach((q,i)=>{
+  const b=document.createElement('button');b.className='question';
+  b.innerHTML=`<div class="qnum">SPØRSMÅL ${String(i+1).padStart(2,'0')}</div><div class="qtext"></div><div class="qsub"></div>`;
+  b.querySelector('.qtext').textContent=q[0];
+  b.querySelector('.qsub').textContent=q[1];
+  b.onclick=()=>openQuestion(i);
+  list.appendChild(b);
+ });
+ document.getElementById('note').textContent='Tips: Les spørsmålet, prøv å svare selv, og trykk deretter på spørsmålet for å se et forslag til svar på spansk og norsk. Tilpass personlige detaljer til ditt eget liv.';
+}
+function openQuestion(i){
+ activeQuestion=i; const t=themes[activeTheme],q=t.questions[i];
+ document.getElementById('modalTheme').textContent=t.title+' · Spørsmål '+(i+1)+' av '+t.questions.length;
+ document.getElementById('modalQuestion').textContent=q[0];
+ document.getElementById('modalTranslation').textContent=q[1];
+ document.getElementById('modalAnswer').textContent=q[2];
+ document.getElementById('modalAnswerNo').textContent=q[3];
+ document.getElementById('prev').disabled=i===0;
+ document.getElementById('next').disabled=i===t.questions.length-1;
+ overlay.classList.add('show');document.body.style.overflow='hidden';
+}
+function closeModal(){overlay.classList.remove('show');document.body.style.overflow='';}
+document.getElementById('close').onclick=closeModal;
+document.getElementById('prev').onclick=()=>{if(activeQuestion>0)openQuestion(activeQuestion-1)};
+document.getElementById('next').onclick=()=>{if(activeQuestion<themes[activeTheme].questions.length-1)openQuestion(activeQuestion+1)};
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(overlay.classList.contains('show')&&e.key==='ArrowRight')document.getElementById('next').click();if(overlay.classList.contains('show')&&e.key==='ArrowLeft')document.getElementById('prev').click()});
+// Endringer lagres automatisk i nettleseren og lastes inn igjen neste gang filen åpnes.
+const EDIT_STORAGE_KEY = 'spansk-ovingsmappe-edits-v3';
+const THEME_STORAGE_KEY = 'spansk-ovingsmappe-themes-v2';
+let savedEdits = {};
+try { savedEdits = JSON.parse(localStorage.getItem(EDIT_STORAGE_KEY) || '{}'); } catch (_) {}
+try {
+  const storedThemes = localStorage.getItem(THEME_STORAGE_KEY);
+  if (storedThemes) {
+    const parsedThemes = JSON.parse(storedThemes);
+    if (Array.isArray(parsedThemes) && parsedThemes.length === themes.length) {
+      themes.splice(0, themes.length, ...parsedThemes);
+    }
+  }
+} catch (_) {}
+
+function saveAllChanges() {
+  const status = document.getElementById('saveStatus');
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(themes));
+    localStorage.setItem(EDIT_STORAGE_KEY, JSON.stringify(savedEdits));
+    if (status) status.textContent = '✓ Lagret automatisk';
+  } catch (error) {
+    console.warn('Kunne ikke lagre endringene i nettleseren:', error);
+    if (status) status.textContent = 'Kunne ikke lagre – prøv å laste ned en sikkerhetskopi';
+  }
+}
+
+function stableEditKey(el) {
+  if (el.id) return 'id:' + el.id;
+  if (el.classList.contains('brand')) return 'brand';
+  if (el.classList.contains('subtitle')) return 'subtitle';
+  if (el.classList.contains('header-tag')) return 'header-tag';
+  if (el.classList.contains('side-label')) return 'side-label';
+  if (el.classList.contains('section-title')) return 'section-title';
+  if (el.classList.contains('answer-label')) return 'answer-label:' + [...document.querySelectorAll('.answer-label')].indexOf(el);
+  if (el.classList.contains('stat')) return 'stat:' + [...document.querySelectorAll('.stat')].indexOf(el);
+  if (el.classList.contains('crumb')) return 'crumb';
+  return null;
+}
+
+function restoreStaticEdits() {
+  document.querySelectorAll('.brand,.subtitle,.header-tag,.side-label,.section-title,.answer-label,.stat,.crumb').forEach(el => {
+    const key = stableEditKey(el);
+    if (key && Object.prototype.hasOwnProperty.call(savedEdits, key)) el.textContent = savedEdits[key];
+  });
+}
+
+// Bruk dataene i spørsmålene som kilde, slik at redigering overlever navigering.
+document.addEventListener('dblclick', e => {
+  const el = e.target.closest('h1,h2,h3,p,span,small,strong,div.answer,div.qtext,div.qsub,.intro,.note,.brand,.subtitle,.header-tag,.side-label,.crumb');
+  if (!el || el.closest('button') || el.closest('.modal-actions')) return;
+  e.preventDefault();
+  el.contentEditable = 'true';
+  el.classList.add('editing-text');
+  el.focus();
+  const range = document.createRange(); range.selectNodeContents(el);
+  const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.target.isContentEditable && e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault(); e.target.blur();
+  }
+  if (e.target.isContentEditable && e.key === 'Escape') {
+    e.target.blur();
+  }
+});
+
+document.addEventListener('focusout', e => {
+  const el = e.target;
+  if (!el.isContentEditable) return;
+  el.contentEditable = 'false';
+  el.classList.remove('editing-text');
+  const value = el.innerText.trim();
+  const t = themes[activeTheme];
+  const qIndex = el.closest('.question') ? [...list.children].indexOf(el.closest('.question')) : -1;
+  if (el.id === 'modalQuestion' && overlay.classList.contains('show')) t.questions[activeQuestion][0] = value;
+  else if (el.id === 'modalTranslation' && overlay.classList.contains('show')) t.questions[activeQuestion][1] = value;
+  else if (el.id === 'modalAnswer' && overlay.classList.contains('show')) t.questions[activeQuestion][2] = value;
+  else if (el.id === 'modalAnswerNo' && overlay.classList.contains('show')) t.questions[activeQuestion][3] = value;
+  else if (qIndex >= 0 && el.classList.contains('qtext')) t.questions[qIndex][0] = value;
+  else if (qIndex >= 0 && el.classList.contains('qsub')) t.questions[qIndex][1] = value;
+  else {
+    const key = stableEditKey(el);
+    if (key) savedEdits[key] = value;
+  }
+  saveAllChanges();
+  // Oppdater spørsmålsoversikten hvis spørsmålsteksten ble endret i modalvinduet.
+  if (overlay.classList.contains('show')) {
+    const tNow = themes[activeTheme];
+    document.getElementById('modalQuestion').textContent = tNow.questions[activeQuestion][0];
+    document.getElementById('modalTranslation').textContent = tNow.questions[activeQuestion][1];
+    document.getElementById('modalAnswer').textContent = tNow.questions[activeQuestion][2];
+    document.getElementById('modalAnswerNo').textContent = tNow.questions[activeQuestion][3];
+  }
+  renderTheme();
+  renderFolders();
+});
+
+// Visuell markering mens teksten er redigerbar.
+const editStyle = document.createElement('style');
+editStyle.textContent = '.editing-text{outline:2px dashed #e3a72f!important;outline-offset:3px;border-radius:4px;cursor:text;background:#fffdf5!important}.editing-text:focus{outline:2px solid #e3a72f!important}';
+document.head.appendChild(editStyle);
+
+document.getElementById('backupBtn')?.addEventListener('click', () => {
+  const backup = { themes, savedEdits, exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'spansk-ovingsmappe-sikkerhetskopi.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+renderFolders();renderTheme();restoreStaticEdits();
+</script>
+</body></html>
